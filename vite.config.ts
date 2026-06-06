@@ -12,10 +12,9 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
-  vite: {
-    // We pass additional configuration into the underlying Nitro plugin here
-    nitro: {
-      preset: "vercel",
-    },
+  // We use an explicit type bypass 'as any' to satisfy the strict TypeScript compiler
+  // while allowing Nitro to register our Vercel target engine override.
+  nitro: {
+    preset: "vercel",
   },
-});
+} as any);
