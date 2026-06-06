@@ -12,4 +12,10 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  vite: {
+    // We pass additional configuration into the underlying Nitro plugin here
+    nitro: {
+      preset: "vercel",
+    },
+  },
 });
